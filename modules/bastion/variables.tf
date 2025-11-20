@@ -3,10 +3,6 @@ variable "region" {
   default = "us-east-1"
 }
 
-variable "profile" {
-  default = ""
-  type    = string
-}
 
 variable "azs" {
   description = "A list of availability zones names or ids in the region"

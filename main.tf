@@ -2,7 +2,6 @@
 module "network" {
   source   = "./modules/network"
   region   = var.region
-  profile  = var.profile
   azs      = var.azs
   vpc_cidr = var.vpc_cidr
   project  = var.project
@@ -29,7 +28,6 @@ module "bastion" {
   source                      = "./modules/bastion"
   depends_on                  = [module.network]
   region                      = var.region
-  profile                     = var.profile
   azs                         = var.azs
   project                     = var.project
   env                         = var.env
@@ -54,7 +52,6 @@ module "bastion" {
 module "eks" {
   source   = "./modules/eks"
   region   = var.region
-  profile  = var.profile
   azs      = var.azs
   vpc_cidr = var.vpc_cidr
   project  = var.project
@@ -89,7 +86,6 @@ module "eks" {
 module "eks_resources" {
   source                           = "./modules/eks_resources"
   region                           = var.region
-  profile                          = var.profile
   nfs_server_path                  = var.nfs_server_path
   cluster_name                     = module.eks.cluster_name
   cluster_oidc_issuer_url          = module.eks.cluster_oidc_issuer_url
@@ -102,7 +98,6 @@ module "database" {
   source                          = "./modules/database"
   depends_on                      = [module.network]
   region                          = var.region
-  profile                         = var.profile
   azs                             = var.azs
   vpc_cidr                        = var.vpc_cidr
   project                         = var.project

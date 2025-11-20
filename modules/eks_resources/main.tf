@@ -1,12 +1,5 @@
 data "aws_caller_identity" "current" {}
 
-resource "null_resource" "change-kubeconfig" {
-  provisioner "local-exec" {
-    working_dir = "${path.module}/kubeflow-patches"
-    command     = "./change_kubeconfig.sh ${var.cluster_name} ${data.aws_caller_identity.current.account_id} ${var.region} ${var.profile}"
-  }
-}
-
 data "http" "alb_controller_policy" {
   url = "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/main/docs/install/iam_policy.json"
 }
@@ -79,7 +72,6 @@ resource "helm_release" "aws_load_balancer_controller" {
 }
 
 resource "kubernetes_storage_class_v1" "efs_default" {
-  depends_on = [null_resource.change-kubeconfig]
   metadata {
     name = "efs-client"
     annotations = {
@@ -105,7 +97,6 @@ resource "kubernetes_storage_class_v1" "efs_default" {
 }
 
 resource "kubernetes_storage_class_v1" "postgres-sc" {
-  depends_on = [null_resource.change-kubeconfig]
   metadata {
     name = "efs-postgres"
   }

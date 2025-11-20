@@ -69,8 +69,6 @@ terraform plan -var-file=terraform.tfvars
 terraform apply -var-file=terraform.tfvars
 ```
 
-That's it! All infrastructure will be deployed in the correct order with proper dependencies.
-
 ## What Gets Deployed
 
 1. **Network Module**: VPC, subnets, security groups, NAT gateway
@@ -97,40 +95,8 @@ After infrastructure deployment, continue with:
 3. Kubernetes secrets (see `create-k8s-ns-and-secret.sh`)
 4. Application deployment (see `3_helm-chart/`)
 
-## Advantages Over Multi-Directory Approach
-
-- **Single command deployment**: No need to cd between directories
-- **Automatic dependency management**: Terraform handles the order
-- **Easier state management**: One state file instead of five
-- **Simpler CI/CD integration**: One pipeline step instead of multiple
-- **Better visibility**: See all resources in one plan/apply
-
 ## Cleanup
 
 ```bash
 terraform destroy -var-file=terraform.tfvars -auto-approve
 ```
-
-## Troubleshooting
-
-If you encounter issues:
-
-1. **State conflicts**: Ensure you're not running the old multi-directory deployment simultaneously
-2. **Resource dependencies**: The modules use `depends_on` to ensure proper ordering
-3. **Provider configuration**: Kubernetes and Helm providers are configured in the EKS module
-
-## Migration from Old Structure
-
-If you have existing infrastructure deployed with the old structure:
-
-1. **Do not run both simultaneously** - they will conflict
-2. To migrate, you would need to:
-   - Import existing resources into the new state
-   - Or destroy old infrastructure and redeploy with new structure
-3. Recommended: Use this for new deployments
-
-## Notes
-
-- The module structure maintains the same logic as the original deployment
-- All remote state dependencies have been replaced with module outputs
-- Backend configuration uses a single state file at `all-in-one/terraform.tfstate`

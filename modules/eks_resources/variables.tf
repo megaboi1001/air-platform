@@ -2,10 +2,6 @@ variable "region" {
   default = "us-east-1"
 }
 
-variable "profile" {
-  default = ""
-  type    = string
-}
 
 variable "nfs_server_path" {
   description = "nfs_server_path"
